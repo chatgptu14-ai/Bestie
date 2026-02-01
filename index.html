@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Naitik</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#fde2ff,#cdb4ff);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.card{
+  width:340px;
+  padding:40px 30px;
+  background:rgba(255,255,255,0.45);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,0.25);
+}
+
+.title{
+  font-size:1.8rem;
+  color:#7b2cbf;
+}
+
+.message{
+  margin-top:20px;
+  font-size:1.2rem;
+  color:#2d033b;
+  line-height:1.6;
+  min-height:230px;
+}
+
+/* heartbeat animation */
+.heartbeat{
+  display:inline-block;
+  color:#b5179e;
+  font-weight:600;
+  animation:heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.15)}
+  40%{transform:scale(1)}
+  60%{transform:scale(1.18)}
+  100%{transform:scale(1)}
+}
+
+button{
+  margin-top:16px;
+  padding:10px 22px;
+  border:none;
+  border-radius:24px;
+  background:linear-gradient(135deg,#b5179e,#7b2cbf);
+  color:white;
+  font-size:0.9rem;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f7a6c41d1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="title">For You 💕</div>
+  <div class="message" id="text"></div>
+  <button onclick="playMusic()">🎶 Play Birthday Song</button>
+</div>
+
+<script>
+const lines = [
+  "Happy birthday to my favourite boy 💗",
+  "",
+  "__NAME__",   // placeholder
+  "",
+  "May this year all your dreams come true 🌸",
+  "",
+  "Live long 💫",
+  "Enjoy your day 🎂"
+];
+
+let i = 0;
+let textBox = document.getElementById("text");
+
+function typeLine(){
+  if(i >= lines.length) return;
+
+  if(lines[i] === "__NAME__"){
+    textBox.innerHTML += "<span class='heartbeat'>Naitik</span><br>";
+    i++;
+    setTimeout(typeLine,500);
+    return;
+  }
+
+  let chars = lines[i].split("");
+  let j = 0;
+
+  let interval = setInterval(()=>{
+    textBox.innerHTML += chars[j];
+    j++;
+    if(j === chars.length){
+      clearInterval(interval);
+      textBox.innerHTML += "<br>";
+      i++;
+      setTimeout(typeLine,500);
+    }
+  },40);
+}
+
+typeLine();
+
+function playMusic(){
+  const music = document.getElementById("music");
+  music.volume = 1;
+  music.play();
+}
+</script>
+
+</body>
+</html>
